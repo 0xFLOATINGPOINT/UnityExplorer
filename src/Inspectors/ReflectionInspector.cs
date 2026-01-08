@@ -180,7 +180,7 @@ namespace UnityExplorer.Inspectors
             scopeFilterButtons[BindingFlags.Instance].Component.gameObject.SetActive(!StaticOnly);
 
             foreach (Toggle toggle in memberTypeToggles)
-                toggle.isOn = true;
+                toggle.isOn = false;
 
             refreshWanted = true;
         }
