@@ -22,7 +22,6 @@ namespace UnityExplorer
     {
         public string ExplorerFolderName => ExplorerCore.DEFAULT_EXPLORER_FOLDER_NAME;
         public string ExplorerFolderDestination => MelonHandler.ModsDirectory;
-        public bool Explorer = false;
 
 #if INTEROP
         public string UnhollowedModulesFolder => Path.Combine(
@@ -42,26 +41,7 @@ namespace UnityExplorer
 
         public override void OnApplicationStart()
         {
-            {
-                MelonLogger.Msg("Parsing command-line arguments...");
-                string[] args = System.Environment.GetCommandLineArgs();
-                string ExplorerArgs = args.FirstOrDefault(arg => arg.Contains("--Enable-UnityExplorer"));
-
-                if (ExplorerArgs != null)
-                {
-                    Explorer = true;
-                }
-                else
-                {
-                    MelonLogger.Msg("Process Started without --Enable-UnityExplorer. Will startup without UnityExplorer");
-                    return;
-                }
-            }
-            if (Explorer)
-            {
-                _configHandler = new MelonLoaderConfigHandler();
             ExplorerCore.Init(this);
-            }
         }
     }
 }
